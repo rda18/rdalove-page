@@ -29,15 +29,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="蓉蛋❤️" />
 <title>我和蓉蛋的纪念日</title>
+<meta name="description" content="吴良和蓉蛋的纪念日：2024年2月10日在一起，2026年5月20日结婚，乖乖和可乐陪着我们。" />
+<link rel="canonical" href="https://rda.dpdns.org/" />
+<meta property="og:type" content="website" /><meta property="og:title" content="我和蓉蛋的纪念日" />
+<meta property="og:description" content="每一天都算数 · 吴良 × 蓉蛋" /><meta property="og:url" content="https://rda.dpdns.org/" />
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23000'/%3E%3Cpath d='M90 148C50 118 28 92 28 64 28 44 42 30 60 30c12 0 24 7 30 17 6-10 18-17 30-17 18 0 32 14 32 34 0 28-22 54-62 84z' fill='%23ff5c8a'/%3E%3C/svg%3E" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23000'/%3E%3Cpath d='M50 84C28 66 15 52 15 36 15 24 23 16 34 16c7 0 13 4 16 10 3-6 9-10 16-10 11 0 19 8 19 20 0 16-13 30-35 48z' fill='%23ff5c8a'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
 <style>
   :root{
     --pink:#ff5c8a; --pink-soft:#ff8fab; --pink-pale:#ffc2d1; --red:#c9184a;
-    --text:#ffffff; --muted:rgba(255,255,255,.62); --faint:rgba(255,255,255,.38);
+    --text:#ffffff; --muted:rgba(255,255,255,.62); --faint:rgba(255,255,255,.55);
     --card:rgba(255,255,255,.06); --card-border:rgba(255,255,255,.12);
     --serif:"Noto Serif SC","Songti SC","STSong",serif;
     --sans:"Noto Sans SC",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
@@ -45,7 +49,7 @@
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0;padding:0;background:#000;color:var(--text);font-family:var(--sans);}
   body{min-height:100dvh; overflow-x:hidden;}
-  button{min-height:44px;}
+  button{min-height:44px;} button:focus-visible{outline:2px solid var(--pink);outline-offset:3px;}
 
   /* ---------- particles ---------- */
   #stars{position:fixed; inset:0; z-index:0; pointer-events:none;}
@@ -161,7 +165,7 @@
 <canvas id="stars" aria-hidden="true"></canvas>
 <div class="glow" aria-hidden="true"></div>
 
-<main class="app">
+<main class="app"><h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">我和蓉蛋的纪念日</h1>
   <div class="fade d1">
     <div class="date-line" id="dateLine">—</div>
     <div class="clock" id="clock">--:--:--</div>
@@ -177,7 +181,7 @@
     <div class="hero-sub">自 2024 年 2 月 10 日起 · 每一天都算数</div>
   </section>
 
-  <div class="quote-box fade d3" aria-live="polite">
+  <div class="quote-box fade d3" aria-hidden="false">
     <p class="quote" style="margin:0;"><span id="typeText"></span><span class="caret" aria-hidden="true"></span></p>
   </div>
 
@@ -231,12 +235,12 @@
   <div class="w-quote" id="wQuote">星河滚烫，你是人间理想。</div>
 </section>
 
-<audio id="bgm" src="https://layarpecah21.eu.org/music.mp3" loop preload="none"></audio>
+<audio id="bgm" src="music.mp3" loop preload="none"></audio>
 
 <script>
 (function(){
   "use strict";
-  var TOGETHER = {y:2024, m:1, d:10};   // 2024-02-09 (m 0-based)
+  var TOGETHER = {y:2024, m:1, d:10};   // 2024-02-10 (m 0-based)
   var MARRIED  = {y:2026, m:4, d:20};  // 2026-05-20
   var DAY = 86400000;
 
